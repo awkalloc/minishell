@@ -1,0 +1,23 @@
+#include "../includes/libft.h"
+
+void	*ft_memccpy(void *dest, const void *src, int c, size_t n)
+{
+	const unsigned char	*ptr_src;
+	unsigned char		*ptr_dest;
+	unsigned int		i;
+	unsigned char		uc;
+
+	ptr_src = (const unsigned char *)src;
+	ptr_dest = (unsigned char *)dest;
+	uc = (unsigned char)c;
+	i = 0;
+	while (ptr_src[i] != uc && i < n)
+	{
+		ptr_dest[i] = ptr_src[i];
+		i++;
+	}
+	if (ptr_src[i] != c)
+		return (NULL);
+	ptr_dest[i] = ptr_src[i];
+	return ((void *)&ptr_dest[i]);
+}
